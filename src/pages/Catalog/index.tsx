@@ -1,5 +1,6 @@
 import {
     Profiler,
+    Suspense,
     useEffect,
     useState,
     type ProfilerOnRenderCallback,
@@ -86,8 +87,17 @@ const Catalog = () => {
                         </div>
                     ) : (
                         <PageContent>
-                            {isLoading ? (
-                                <div className="flex flex-wrap justify-center container items-start">
+                            <div className="flex flex-wrap justify-center container items-start">
+                                <Suspense
+                                    fallback={
+                                        <div className="h-72 flex justify-center items-start container">
+                                            <img
+                                                src="/loading.gif"
+                                                alt="loading"
+                                            />
+                                        </div>
+                                    }
+                                >
                                     {showingItems.map((book) => (
                                         <div className="flex flex-col items-start justify-center w-[246px] m-4">
                                             <img
@@ -104,12 +114,8 @@ const Catalog = () => {
                                             </div>
                                         </div>
                                     ))}
-                                </div>
-                            ) : (
-                                <div className="h-72 flex justify-center items-start container">
-                                    <img src="/loading.gif" alt="loading" />
-                                </div>
-                            )}
+                                </Suspense>
+                            </div>
                         </PageContent>
                     )}
                     <Footer />

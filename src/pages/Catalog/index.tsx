@@ -1,4 +1,9 @@
-import { Profiler, useEffect, useState } from 'react'
+import {
+    Profiler,
+    useEffect,
+    useState,
+    type ProfilerOnRenderCallback,
+} from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchBooks, filterItems } from '@/store/reducers/books'
 import type { AppDispatch, RootState } from '@/store/store'
@@ -26,8 +31,26 @@ const Catalog = () => {
         dispatch(filterItems(e.target.value))
     }
 
+    const onRender: ProfilerOnRenderCallback = (
+        id,
+        phase,
+        actualDuration,
+        baseDuration,
+        startTime,
+        commitTime
+    ) => {
+        console.log({
+            id,
+            phase,
+            actualDuration,
+            baseDuration,
+            startTime,
+            commitTime,
+        })
+    }
+
     return (
-        <Profiler id="catalog" onRender={(id) => console.log(id)}>
+        <Profiler id="catalog" onRender={onRender}>
             <>
                 {!isLoading && (
                     <>

@@ -9,7 +9,7 @@ const BooksList = ({ items }: BooksListProps) => {
     return (
         <>
             {items.map((item) => (
-                <BookItem book={item} />
+                <BookItem key={item.id} book={item} />
             ))}
         </>
     )

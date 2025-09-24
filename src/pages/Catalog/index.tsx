@@ -1,4 +1,4 @@
-import { lazy, Profiler, Suspense, useEffect, useState, type ProfilerOnRenderCallback } from 'react'
+import { lazy, Profiler, Suspense, useEffect, useMemo, useState, type ProfilerOnRenderCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchBooks, filterItems } from '@/store/reducers/books'
 import { resolvePromise } from '@/utils/delayPromise'
@@ -16,6 +16,12 @@ const Catalog = () => {
     const { books, filteredBooks } = useSelector(
         (state: RootState) => state.books
     )
+
+    const CatalogHeader = useMemo(() => (
+        <Header>
+            <img alt="ByteBooks Logo" src="./logo.png" height={70} />
+        </Header>
+    ), [])
 
     const showingItems =
         filteredBooks && filteredBooks.length > 0 ? filteredBooks : books
@@ -50,9 +56,7 @@ const Catalog = () => {
     return (
         <Profiler id="catalog" onRender={onRender}>
             <>
-                <Header>
-                    <img alt="ByteBooks Logo" src="./logo.png" height={70} />
-                </Header>
+                {CatalogHeader}
                 <PageSection>
                     <h2 className="text-4xl text-white font-bold">
                         Já sabe por onde começar?

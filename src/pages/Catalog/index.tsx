@@ -1,22 +1,19 @@
-import {
-    Profiler,
-    Suspense,
-    useEffect,
-    useState,
-    type ProfilerOnRenderCallback,
-} from 'react'
+import { lazy, Profiler, Suspense, useEffect, useState, type ProfilerOnRenderCallback } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchBooks, filterItems } from '@/store/reducers/books'
+import { resolvePromise } from '@/utils/delayPromise'
 import type { AppDispatch, RootState } from '@/store/store'
 import Header from '@/components/Header'
 import PageSection from '@/components/PageSection'
 import PageContent from '@/components/PageContent'
 import Footer from '@/components/Footer'
 
+const BooksList = lazy(() => resolvePromise(import('@/components/BooksList')))
+
 const Catalog = () => {
     const dispatch = useDispatch<AppDispatch>()
     const [filterInput, setFilterInput] = useState('')
-    const { books, filteredBooks, isLoading } = useSelector(
+    const { books, filteredBooks } = useSelector(
         (state: RootState) => state.books
     )
 
@@ -98,22 +95,7 @@ const Catalog = () => {
                                         </div>
                                     }
                                 >
-                                    {showingItems.map((book) => (
-                                        <div className="flex flex-col items-start justify-center w-[246px] m-4">
-                                            <img
-                                                src={book.image}
-                                                alt={book.title}
-                                            />
-                                            <div className="flex flex-col">
-                                                <h3 className="text-lg text-[#002F52] font-bold text-left my-2">
-                                                    {book.title}
-                                                </h3>
-                                                <p className="text-sm text-[#221F20]">
-                                                    Por: {book.author}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    ))}
+                                    <BooksList items={showingItems} />
                                 </Suspense>
                             </div>
                         </PageContent>

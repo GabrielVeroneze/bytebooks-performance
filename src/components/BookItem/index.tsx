@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import type { Book } from '@/store/reducers/books'
 
 interface BookItemProps {
@@ -18,4 +19,4 @@ const BookItem = ({ book }: BookItemProps) => {
     )
 }
 
-export default BookItem
+export default memo(BookItem)
